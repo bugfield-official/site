@@ -1,0 +1,20 @@
+[project]
+name = "bugfield-site"
+version = "1.0.0"
+description = "Official Bugfield Website"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+
+[dependency-groups]
+dev = ["axe-playwright-python", "pillow", "playwright", "pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["tools"]
+addopts = "-m 'not live'"
+markers = ["live: downloads the packages players get (run with -m live)"]
+
+[tool.ruff]
+line-length = 100

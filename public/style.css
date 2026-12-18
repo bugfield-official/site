@@ -1,0 +1,468 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f7f9fc, #0e1220);
+  --ink: light-dark(#1c2333, #f1f4fa);
+  --muted: light-dark(#566176, #a4afc4);
+  --line: light-dark(#dde3ec, #262d42);
+  --soft: light-dark(#e9eef5, #1a2033);
+  --raised: light-dark(#fff, #161b2c);
+  --link: light-dark(#007a80, #57d2e7);
+  --accent: #00a3a9;
+  --accent-hover: #00959b;
+  --diamond: #32bbff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0 2.5rem 6rem;
+  color: var(--ink);
+  font: 1rem/1.65 "Noto Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+}
+
+small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary svg {
+  transition: rotate 0.2s;
+}
+
+[open] > summary svg {
+  rotate: 180deg;
+}
+
+:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* For screen readers only. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.75rem 0;
+}
+
+.logo {
+  width: 6.9rem;
+  height: 2.25rem;
+  margin-right: auto;
+  /* Its word in line with the buttons, not its whole picture. */
+  translate: 0 0.32rem;
+}
+
+/* logo.webp as a mask: its letters in the text's colour, its diamond in blue. */
+.logo::before {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--diamond), var(--diamond)) 49.7% 78.4% / 3.82% 11.63% no-repeat,
+    var(--ink);
+  content: "";
+  mask: url("/images/logo.webp") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.github {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--muted);
+}
+
+.github svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.github:hover {
+  color: var(--ink);
+}
+
+#theme {
+  display: flex;
+  height: 2.25rem;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--soft);
+}
+
+#theme[hidden] {
+  display: none;
+}
+
+#theme label {
+  position: relative;
+  display: grid;
+  width: 2.1rem;
+  place-items: center;
+  border-radius: 99px;
+  color: var(--muted);
+}
+
+#theme input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#theme label:hover {
+  color: var(--ink);
+}
+
+#theme label:has(:checked) {
+  background: light-dark(#fff, #3a4666);
+  box-shadow: 0 1px 3px #0000002e;
+  color: var(--ink);
+}
+
+#theme label:has(:focus-visible) {
+  outline: 2px solid var(--link);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 4rem;
+  padding: 4.5rem 0 8rem;
+}
+
+.version {
+  color: var(--link);
+  font: 600 0.8125rem/1 "Montserrat", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(2.5rem, 4.6vw, 3.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.about {
+  color: var(--muted);
+  font-size: 1.2rem;
+  text-wrap: balance;
+}
+
+.picture {
+  position: relative;
+  perspective: 70rem;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+  transition: transform 0.25s ease-out;
+  box-shadow:
+    0 0 0 1px #ffffff24,
+    0 30px 60px -18px #070a1499;
+}
+
+.download {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  margin: 2.5rem 0 1.75rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px -8px #00a3a98c;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#download,
+#systems > summary {
+  display: flex;
+  height: 3.6rem;
+  align-items: center;
+  background: var(--accent);
+  transition: background 0.15s;
+}
+
+#download {
+  padding: 0 1.4rem 0 1.75rem;
+  border-radius: 14px 0 0 14px;
+  color: inherit;
+  text-decoration: none;
+  white-space: pre;
+}
+
+#systems > summary {
+  padding: 0 1.05rem;
+  border-left: 1px solid #ffffff4d;
+  border-radius: 0 14px 14px 0;
+}
+
+#download:hover,
+#systems > summary:hover {
+  background: var(--accent-hover);
+}
+
+#systems ul {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: 0 16px 40px -12px #070a1466;
+  font-size: 1rem;
+  list-style: none;
+}
+
+#systems li a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.9rem;
+  border-radius: 9px;
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+#systems li a:hover {
+  background: var(--soft);
+}
+
+#systems b {
+  font-weight: inherit;
+}
+
+#systems [aria-current] b {
+  font-weight: 700;
+}
+
+.checksum,
+code {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* One click selects all of it. */
+code {
+  display: block;
+  font-family: ui-monospace, monospace;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.questions {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+h2 {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-bottom: 1.6rem;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--muted) calc(50% - 16px),
+      transparent 0 calc(50% + 16px),
+      var(--muted) 0,
+      transparent
+    )
+    center bottom 5px / 20rem 1px no-repeat;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+h2::after {
+  position: absolute;
+  bottom: 1px;
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 9px;
+  background: var(--diamond);
+  content: "";
+  rotate: 45deg;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--line);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.questions summary:hover {
+  color: var(--link);
+}
+
+.questions summary svg {
+  color: var(--muted);
+}
+
+.questions details p {
+  max-width: 40rem;
+  padding-bottom: 1.35rem;
+  color: var(--muted);
+}
+
+.lost {
+  padding: 6rem 0;
+}
+
+@media (width < 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 2.5rem 0 6rem;
+  }
+}
+
+@media (width < 30rem) {
+  body {
+    padding: 0 1.25rem 4rem;
+  }
+
+  header {
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+  }
+
+  .logo {
+    width: 6.1rem;
+    height: 2rem;
+  }
+
+  .download {
+    width: 100%;
+    font-size: 1.17rem;
+  }
+
+  #download {
+    flex: 1;
+    justify-content: center;
+    padding: 0 0.5rem;
+  }
+
+  #systems > summary {
+    padding: 0 0.9rem;
+  }
+}
+
+/* High contrast takes the colours away that show these. */
+@media (forced-colors: active) {
+  .logo::before {
+    background: CanvasText;
+  }
+
+  .download,
+  #theme label:has(:checked) {
+    outline: 1px solid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
