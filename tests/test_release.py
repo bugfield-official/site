@@ -55,6 +55,41 @@ def test_a_release_put_on_twice_changes_nothing_more(public, made):
     assert (public / "index.html").read_text() == once
 
 
+@pytest.fixture
+def apps(tmp_path):
+    def apps(*names):
+        folder = tmp_path / "apps"
+        folder.mkdir()
+        for name in names:
+            (folder / name).write_bytes(name.encode() * 300_000)
+        return folder
+
+    return apps
+
+
+def test_the_newest_app_changes_only_its_own_entry(public, apps):
+    folder = apps("bugfield-2.apk", "bugfield-10.apk", "bugfield-9.apk", "latest.json")
+    assert release.release(folder, public) == "10"
+    page = (public / "index.html").read_text()
+    sha256 = hashlib.sha256((folder / "bugfield-10.apk").read_bytes()).hexdigest()
+    changed = [(a, b) for a, b in zip(OLD.splitlines(), page.splitlines(), strict=True) if a != b]
+    assert len(changed) == 1
+    for words in [
+        'data-system="android" data-version="10"',
+        f'data-sha256="{sha256}"',
+        'href="https://updates.bugfield.org/Apps/android/bugfield-10.apk"',
+        "<b>Android</b> <small>APK, 4.3 MB</small>",
+    ]:
+        assert words in changed[0][1]
+
+
+@pytest.mark.parametrize("names", [["bugfield-beta.apk"], ["bugfield-2.apk", "bugfield-.apk"]])
+def test_an_app_without_a_version_number_is_refused(public, apps, names):
+    with pytest.raises(SystemExit):
+        release.release(apps(*names), public)
+    assert (public / "index.html").read_text() == OLD
+
+
 @pytest.mark.parametrize(
     "names",
     [

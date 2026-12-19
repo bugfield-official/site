@@ -1,6 +1,6 @@
 # Bugfield Site
 
-The website of Bugfield, [bugfield.org](https://bugfield.org): where players download the launcher.
+The website of Bugfield, [bugfield.org](https://bugfield.org): where players download the launcher and the Android app.
 
 ## See it
 
@@ -18,7 +18,7 @@ uv run playwright install --only-shell chromium firefox   # once
 uv run pytest
 ```
 
-## Put a launcher release on it
+## Put a release on it
 
 1. Upload the packages.
 2. Put their version, links, sizes and checksums on the page:

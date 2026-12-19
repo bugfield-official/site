@@ -2,6 +2,7 @@
 (() => {
   const button = document.querySelector("#download");
   const checksum = document.querySelector("#checksum");
+  const version = document.querySelector(".version");
   const systems = document.querySelector("#systems");
   const links = systems.querySelectorAll("[data-system]");
 
@@ -9,12 +10,15 @@
     button.href = link.href;
     button.querySelector("span").textContent = link.querySelector("b").textContent;
     checksum.textContent = link.dataset.sha256;
+    version.textContent = `Version ${link.dataset.version}`;
     for (const other of links) other.removeAttribute("aria-current");
     link.setAttribute("aria-current", "true");
   };
   // Android and ChromeOS name Linux too.
   const agent = navigator.userAgent;
-  if (/Linux/.test(agent) && !/Android|CrOS/.test(agent)) {
+  if (/Android/.test(agent)) {
+    offer(systems.querySelector('[data-system="android"]'));
+  } else if (/Linux/.test(agent) && !/CrOS/.test(agent)) {
     offer(systems.querySelector('[data-system="linux"]'));
   }
 

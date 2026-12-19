@@ -14,11 +14,11 @@ AGENTS = {
     "steam deck": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143.0", "linux"),
     "android": (
         "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile",
-        "windows",
+        "android",
     ),
     "android firefox": (
         "Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0",
-        "windows",
+        "android",
     ),
     "chromebook": (
         "Mozilla/5.0 (X11; CrOS x86_64 16000.0.0) AppleWebKit/537.36 Chrome/143.0",
@@ -41,6 +41,7 @@ def offers(page, system):
     expect(button).to_have_text(f"Download for {system.title()}")
     expect(button).to_have_attribute("href", LINKS[system]["href"])
     expect(page.locator("#checksum")).to_have_text(LINKS[system]["data-sha256"])
+    expect(page.locator(".version")).to_have_text(f"Version {LINKS[system]['data-version']}")
     current = page.locator("#systems [aria-current]")
     expect(current).to_have_count(1)
     expect(current).to_have_attribute("data-system", system)
@@ -56,7 +57,7 @@ def test_choosing_a_system_changes_the_button_and_downloads_nothing(visit, site)
     page = visit(user_agent=WINDOWS)
     got = []
     page.on("download", got.append)
-    for system in ["linux", "windows", "windows"]:
+    for system in ["linux", "android", "windows", "windows"]:
         page.locator("#systems summary").click()
         page.locator(f'#systems [data-system="{system}"]').click()
         expect(page.locator("#systems ul")).to_be_hidden()
@@ -97,9 +98,10 @@ def test_without_scripts_everything_can_still_be_had(visit):
     offers(page, "windows")
     expect(page.locator("#theme")).to_be_hidden()
     page.locator("#systems summary").click()
-    linux = page.locator('#systems [data-system="linux"]')
-    expect(linux).to_be_visible()
-    expect(linux).to_have_attribute("href", LINKS["linux"]["href"])
+    for system, link in LINKS.items():
+        entry = page.locator(f'#systems [data-system="{system}"]')
+        expect(entry).to_be_visible()
+        expect(entry).to_have_attribute("href", link["href"])
 
 
 def is_dark(page):
@@ -151,11 +153,11 @@ def test_a_browser_that_keeps_nothing_still_changes_the_theme(visit):
 
 
 QUESTIONS = {
-    "Where is the Android version?": "It's in progress",
+    "How do I install the Android app?": "Open the downloaded APK",
     "Windows warns me about the launcher. Is it safe?": "checksum matches",
     "How do I open the AppImage on Linux?": "run as a program",
     "Do I need to have the game already?": "the launcher installs it",
-    "How much space does it need?": "30 GB",
+    "How much space does it need?": "12 GB on Android",
     "Can I get my old UID back?": "Bugfield Discord",
 }
 

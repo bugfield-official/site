@@ -102,9 +102,8 @@ def test_each_system_has_one_download_on_the_update_host():
     found = {a["data-system"]: a for a in downloads()}
     assert found.keys() == release.KINDS.keys()
     assert len(downloads()) == len(found)
-    version = re.search(r"Version ([\d.]+)<", (PUBLIC / "index.html").read_text())[1]
     for system, link in found.items():
-        name = f"Bugfield-Launcher-{version}-{system}.{release.KINDS[system][0]}"
+        name = release.KINDS[system][0].format(link["data-version"])
         assert link["href"] == f"https://updates.bugfield.org/Apps/{system}/{name}"
         assert re.fullmatch(r"[0-9a-f]{64}", link["data-sha256"])
 
@@ -116,6 +115,8 @@ def test_the_button_starts_as_the_first_systems():
     assert button["href"] == first["href"]
     checksum = re.search(r'id="checksum">(\w+)<', (PUBLIC / "index.html").read_text())
     assert checksum[1] == first["data-sha256"]
+    version = re.search(r"Version ([\d.]+)<", (PUBLIC / "index.html").read_text())
+    assert version[1] == first["data-version"]
 
 
 def test_every_page_gets_the_security_headers():
