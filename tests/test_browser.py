@@ -153,7 +153,7 @@ def test_a_browser_that_keeps_nothing_still_changes_the_theme(visit):
 
 
 QUESTIONS = {
-    "How do I install the Android app?": "Open the downloaded APK",
+    "Android warns me about unknown apps. Is it safe?": "Allow from this source",
     "Windows warns me about the launcher. Is it safe?": "checksum matches",
     "How do I open the AppImage on Linux?": "run as a program",
     "Do I need to have the game already?": "the launcher installs it",
